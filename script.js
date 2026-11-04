@@ -471,21 +471,67 @@ document.addEventListener('DOMContentLoaded', () => {
   const copyEmailBtn = document.getElementById('copy-email-btn');
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener('click', async () => {
-      const email = 'hello@lavipal.com';
+      const email = 'lavipal125@gmail.com';
       try {
         await navigator.clipboard.writeText(email);
-        showToast('✓ Email copied to clipboard: hello@lavipal.com');
+        showToast('✓ Email copied to clipboard: lavipal125@gmail.com');
       } catch (err) {
-        showToast('hello@lavipal.com');
+        showToast('lavipal125@gmail.com');
       }
     });
   }
 
   /* ==========================================================================
-     13. Project Inquiry Form Submission
+     13. Project Inquiry Form Submission (WhatsApp 1-Click Integration)
      ========================================================================== */
   const projectForm = document.getElementById('project-form');
   const submitBtn = document.getElementById('submit-btn');
+
+  function sendInquiryToWhatsApp(e) {
+    if (e) e.preventDefault();
+
+    const name = document.getElementById('form-name')?.value.trim() || '';
+    const email = document.getElementById('form-email')?.value.trim() || '';
+    const projectType = document.getElementById('form-project-type')?.value || '';
+    const budget = document.getElementById('form-budget')?.value || '';
+    const footage = document.getElementById('form-footage')?.value.trim() || '';
+    const message = document.getElementById('form-message')?.value.trim() || '';
+
+    let text = "Hi Lavi! I'd like to make an inquiry for video editing.";
+    if (name) text += `\n\n👤 *Name:* ${name}`;
+    if (email) text += `\n📧 *Contact:* ${email}`;
+    if (projectType) text += `\n🎬 *Project Type:* ${projectType}`;
+    if (budget) text += `\n💰 *Budget:* ${budget}`;
+    if (footage) text += `\n📁 *Footage/Ref:* ${footage}`;
+    if (message) text += `\n📝 *Vision/Notes:* ${message}`;
+
+    const waUrl = `https://wa.me/917042110131?text=${encodeURIComponent(text)}`;
+
+    if (submitBtn) {
+      const originalHTML = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<span>OPENING WHATSAPP...</span> <span>💬</span>';
+      setTimeout(() => {
+        submitBtn.innerHTML = originalHTML;
+      }, 3000);
+    }
+
+    showToast('💬 Opening WhatsApp to connect with Lavi...');
+    window.open(waUrl, '_blank');
+  }
+
+  projectForm?.addEventListener('submit', sendInquiryToWhatsApp);
+
+  // Sync service inquiry buttons to dropdown & scroll smoothly to enquiry form
+  document.querySelectorAll('.service-action-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const serviceName = btn.getAttribute('data-service');
+      const projectSelect = document.getElementById('form-project-type');
+      if (serviceName && projectSelect) {
+        projectSelect.value = serviceName;
+      }
+      showToast(`Selected "${serviceName || 'Service'}" in Inquiry Form`);
+    });
+  });
 
 
 
