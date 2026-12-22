@@ -174,7 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-open-showreel]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      openCinemaPlayer('https://res.cloudinary.com/aovles4c/video/upload/v1790270425/PORTFOLIO.mp4', 'LAVI PAL — 2026 MASTER SHOWREEL');
+      openCinemaPlayer('https://res.cloudinary.com/aovles4c/video/upload/v1797962715/Lavi_Pal_Showreel_Final.mp4', 'LAVI PAL — 2026 MASTER SHOWREEL');
     });
   });
 
@@ -187,7 +187,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Avoid triggering if sound toggle was clicked
       if (e.target.closest('.card-sound-btn')) return;
 
-      const src = card.getAttribute('data-video-src') || 'https://res.cloudinary.com/aovles4c/video/upload/v1790270425/PORTFOLIO.mp4';
+      const src = card.getAttribute('data-video-src') || 'https://res.cloudinary.com/aovles4c/video/upload/v1797962715/Lavi_Pal_Showreel_Final.mp4';
       const title = card.getAttribute('data-title') || 'PROJECT VIDEO';
       openCinemaPlayer(src, title);
     };
